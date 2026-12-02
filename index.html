@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hu"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Az állam, a nemzet és az állampolgári kötelezettségek</title>
+<title>Magyarázó videók</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e8edf0;--ink:#14232b;--mut:#4d5f69;--red:#b3312d;--grn:#2f6b4f;--card:#fff;--bar:#cdd6db;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -9,26 +9,33 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:12px}
+[hidden]{display:none!important}
+.menu h1{font-size:clamp(26px,5vw,44px);margin:24px 0 8px;letter-spacing:-.02em}
+.menu p{color:var(--mut);margin:0 0 24px;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.pick{display:block;text-align:left;width:100%;padding:28px 24px 28px 30px;border:1px solid var(--bar);border-left:10px solid var(--red);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.pick:nth-child(2){border-left-color:var(--grn)}
+.pick b{display:block;font-size:clamp(20px,3vw,28px);line-height:1.2;margin-bottom:10px}
+.pick span{color:var(--mut);font-size:16px}
+.pick:hover{border-color:var(--ink)}
 .stage{position:relative;aspect-ratio:16/9;width:100%;background:var(--card);border-radius:10px;overflow:hidden;container-type:inline-size;box-shadow:0 0 0 1px var(--bar)}
 .flag{position:absolute;left:0;top:0;bottom:0;width:1.6cqw;background:linear-gradient(var(--red) 0 33.3%,var(--card) 33.3% 66.6%,var(--grn) 66.6%)}
 .scene{position:absolute;inset:0;padding:5cqw 6cqw 5cqw 7cqw;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s}
 .scene.on{opacity:1;pointer-events:auto}
-h1{font-size:5.4cqw;line-height:1.05;margin:0 0 2cqw;font-weight:800;letter-spacing:-.02em}
+h1.t{font-size:5cqw;line-height:1.08;margin:0 0 2cqw;font-weight:800;letter-spacing:-.02em}
 h2{font-size:4cqw;line-height:1.1;margin:0 0 2.6cqw;font-weight:800;letter-spacing:-.01em}
-.sub{font-size:2.2cqw;color:var(--mut);margin:0;max-width:60cqw;line-height:1.4}
+.sub{font-size:2.2cqw;color:var(--mut);margin:0;max-width:70cqw;line-height:1.4}
 .row{display:flex;gap:2cqw}
 .it{flex:1;border-left:.35cqw solid var(--red);padding:.4cqw 0 .4cqw 1.6cqw}
 .it:nth-child(2){border-color:var(--grn)}.it:nth-child(3){border-color:var(--ink)}
 .it b{display:block;font-size:2.5cqw;margin-bottom:.6cqw}
 .it span{font-size:1.9cqw;color:var(--mut);line-height:1.35}
-.big{font-size:9cqw;font-weight:800;line-height:1;letter-spacing:-.03em}
-.big small{font-size:2cqw;font-weight:600;color:var(--mut);display:block;letter-spacing:0;margin-top:.8cqw}
-.on .it,.on .big{animation:in .6s both}.on .it:nth-child(2){animation-delay:.25s}.on .it:nth-child(3){animation-delay:.5s}
+.on .it{animation:in .6s both}.on .it:nth-child(2){animation-delay:.25s}.on .it:nth-child(3){animation-delay:.5s}
 @keyframes in{from{opacity:0;transform:translateY(1.2cqw)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.on .it,.on .big{animation:none}.scene{transition:none}}
+@media (prefers-reduced-motion:reduce){.on .it{animation:none}.scene{transition:none}}
 .ctl{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-button{font:inherit;font-weight:600;border:1px solid var(--bar);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}
-select{font:inherit;border:1px solid var(--bar);background:var(--card);color:var(--ink);padding:8px;border-radius:6px;max-width:230px}
+button,select{font:inherit;font-weight:600;border:1px solid var(--bar);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}
+select{padding:8px;max-width:230px;font-weight:400}
 button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .prog{flex:1;min-width:140px;height:6px;background:var(--bar);border-radius:3px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--red)}
@@ -36,6 +43,15 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-o
 .cap{margin:10px 0 0;color:var(--mut);font-size:15px;line-height:1.5;min-height:3em}
 </style></head><body>
 <div class="wrap">
+<div class="menu" id="menu">
+<h1>Magyarázó videók</h1>
+<p>Válaszd ki, melyiket szeretnéd megnézni.</p>
+<div class="cards">
+<button class="pick" data-v="0"><b>Az állam, a nemzet és az állampolgári kötelezettségek</b><span>12 jelenet</span></button>
+<button class="pick" data-v="1"><b>Emberi jogok, demokrácia, választási rendszerek és civil szervezetek</b><span>13 jelenet</span></button>
+</div></div>
+<div id="player" hidden>
+<div class="ctl" style="margin:0 0 10px"><button id="bk">← Vissza a videókhoz</button></div>
 <div class="stage" id="stage"><div class="flag"></div></div>
 <div class="ctl">
 <button id="pp" aria-label="Lejátszás vagy szünet">⏸ Szünet</button>
@@ -44,10 +60,11 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-o
 <div class="prog"><i id="pg"></i></div><span class="cnt" id="ct"></span>
 </div>
 <p class="cap" id="cap"></p>
-</div>
+</div></div>
 <script>
-var S=[
-{t:"Az állam, a nemzet és az állampolgári kötelezettségek",h:"1",sub:"Rövid magyarázó videó a tananyag alapján",n:"Üdvözöllek! Ebben a videóban az államról, a nemzetről és az állampolgári kötelezettségekről lesz szó."},
+var V=[
+[
+{t:"Az állam, a nemzet és az állampolgári kötelezettségek",h:1,sub:"Rövid magyarázó videó a tananyag alapján",n:"Üdvözöllek! Ebben a videóban az államról, a nemzetről és az állampolgári kötelezettségekről lesz szó."},
 {t:"Az állam fogalma",sub:"Az állam egy adott terület lakossága feletti politikai hatalom. Az államhatalom a polgároktól ered: ez a népszuverenitás.",n:"Az állam egy adott terület lakossága feletti politikai hatalmat jelenti. Az államhatalom a polgároktól ered, ezt nevezzük népszuverenitásnak. A hatalom forrása tehát maga a nép."},
 {t:"A nemzetállam három jellemzője",i:[["Szuverenitás","Az állam önállóan kormányozza magát és önálló döntéseket hoz."],["Területi integritás","Az állam területe és határai sérthetetlenek."],["Egyenjogúság","Az államok egymással egyenjogúak, egyik sem áll a másik felett."]],n:"A nemzetállamnak három fontos jellemzője van. Az első a szuverenitás: az állam maga kormányozza magát. A második a területi integritás, vagyis a határok sérthetetlenek. A harmadik az egyenjogúság: egyik állam sem áll a másik felett."},
 {t:"Az állampolgárság",i:[["Jogi kapcsolat","Az állam és az egyén között."],["Megszerzés","Szülői származással vagy az adott államban születéssel."],["Kettős állampolgárság","Magyarország elismeri; jogokkal és kötelességekkel jár."]],n:"Az állampolgárság az állam és az egyén közötti jogi kapcsolat. Megszerezhető szülői származással, vagy ha valaki az adott államban születik. Magyarország elismeri a kettős állampolgárságot. Az állampolgárság nemcsak jogokat, hanem kötelességeket is jelent."},
@@ -59,19 +76,34 @@ var S=[
 {t:"Személyes honvédelmi kötelezettségek",i:[["Hadkötelezettség","Hadiállapotban a 18 és 50 év közötti férfiakra."],["Honvédelmi munkakötelezettség","Hadiállapotban a 18 és 65 év közötti férfiakra és nőkre."],["Polgári védelmi kötelezettség","18 évtől a nyugdíjkorhatárig, például árvíznél."]],n:"A személyes honvédelmi kötelezettségnek három formája van. A hadkötelezettség hadiállapotban a tizennyolc és ötven év közötti férfiakra vonatkozhat. A honvédelmi munkakötelezettség a tizennyolc és hatvanöt év közötti férfiakat és nőket is érintheti. A polgári védelmi kötelezettség tizennyolc évtől a nyugdíjkorhatárig terjedhet, például árvízvédelemben."},
 {t:"Vagyoni szolgáltatási kötelezettség",sub:"Rendkívüli helyzetben az állampolgároknak vagyontárgyukat rendelkezésre kell bocsátaniuk: katonák elszállásolása, fuvarozás és szállítás, technikai eszközök és ingóságok használatba vétele.",n:"A vagyoni szolgáltatási kötelezettség azt jelenti, hogy bizonyos helyzetekben az állampolgároknak vagyontárgyukat rendelkezésre kell bocsátaniuk. Ilyen a katonák elszállásolása, a fuvarozás és szállítás biztosítása, vagy technikai eszközök használatba vétele."},
 {t:"Összefoglalás",i:[["A hatalom a néptől ered","Szuverenitás, területi integritás, egyenjogúság."],["Jogok és kötelességek","Törvénytisztelet, adófizetés, honvédelem."],["Különleges helyzetben","Személyes és vagyoni honvédelmi kötelezettségek."]],n:"Összefoglalva: az állam hatalma a néptől ered, a nemzetállam jellemzői a szuverenitás, a területi integritás és az egyenjogúság. Az állampolgárság jogokkal és kötelességekkel jár. Különleges helyzetekben személyes és vagyoni honvédelmi kötelezettségek is érvénybe léphetnek. Köszönöm a figyelmet!"}
-];
-var st=document.getElementById("stage"),cur=-1,play=true,voice=false,tm=null,t0=0,dur=0,raf=0;
-S.forEach(function(s,k){var d=document.createElement("div");d.className="scene";
-var h=(k==0?"<h1>":"<h2>")+s.t+(k==0?"</h1>":"</h2>");
+],[
+{t:"Emberi jogok, demokrácia, választási rendszerek és civil szervezetek",h:1,sub:"Rövid magyarázó videó a tananyag alapján",n:"Üdvözöllek! Ebben a videóban az emberi jogokról, a demokráciáról, a választási rendszerekről és a civil szervezetekről lesz szó."},
+{t:"Az emberi jogok",sub:"Alapvető erkölcsi normák és jogosultságok, amelyek minden embert megilletnek, származástól, nemzetiségtől és társadalmi helyzettől függetlenül. Elidegeníthetetlenek: senkitől nem vehetők el önkényesen.",n:"Az emberi jogok olyan alapvető erkölcsi normák és jogosultságok, amelyek minden embert megilletnek, származástól, nemzetiségtől vagy társadalmi helyzettől függetlenül. Elidegeníthetetlenek, vagyis senkitől nem lehet önkényesen elvenni őket."},
+{t:"Az első hivatalos dokumentumok",i:[["1776","Függetlenségi Nyilatkozat."],["1789","Az emberi és polgári jogok nyilatkozata, a francia forradalom idején."],["1948","Az ENSZ Emberi Jogok Egyetemes Nyilatkozata."]],n:"Az emberi jogokat a tizennyolcadik században fogalmazták meg először hivatalos dokumentumokban. Ilyen volt az 1776-os Függetlenségi Nyilatkozat, majd 1789-ben az Emberi és polgári jogok nyilatkozata. 1948-ban az ENSZ elfogadta az Emberi Jogok Egyetemes Nyilatkozatát, amely a nemzetközi elismerés egyik legfontosabb dokumentuma."},
+{t:"Az emberi jogok csoportjai",i:[["Polgári és politikai jogok","Élet, szabadság, tulajdon, törvény előtti egyenlőség."],["Szociális, gazdasági, kulturális jogok","Méltó életfeltételek, szociális körülmények, részvétel a kulturális életben."],["Az államok együttműködését igénylő jogok","Békéhez való jog és nemzeti önrendelkezés."]],n:"Az emberi jogoknak több csoportja van. A polgári és politikai jogok közé tartozik az élethez, a szabadsághoz és a tulajdonhoz való jog, valamint a törvény előtti egyenlőség. A szociális, gazdasági és kulturális jogok méltó életfeltételeket biztosítanak. Vannak olyan jogok is, amelyekhez az államok együttműködése kell, például a békéhez való jog és a nemzeti önrendelkezés, vagyis hogy egy nép maga dönthet a jövőjéről."},
+{t:"A demokrácia",sub:"A hatalom a néptől ered, a döntések alapja a többség akarata, de a kisebbség jogait is tiszteletben kell tartani. Célja a közérdek érvényesülése.",i:[["Választható vezetők","Az állampolgárok választásokon döntenek."],["Sokszínű társadalom","Eltérő vélemények és érdeklődések."],["Felelősség és részvétel","Nemcsak jogok, hanem részvétel a közéletben is."]],n:"A demokráciában a hatalom a néptől ered, a döntések alapja a többség akarata, de a kisebbség jogait is tiszteletben kell tartani. A politikai vezetők választhatók, a társadalom sokszínű, és az állampolgároknak felelősségük is van, például részt kell venniük a választásokon. A cél a közérdek érvényesülése."},
+{t:"Közvetlen és képviseleti demokrácia",i:[["Közvetlen demokrácia","Az állampolgárok maguk vesznek részt a döntéshozatalban."],["Képviseleti demokrácia","Az emberek választott képviselőkön keresztül gyakorolják a hatalmat."]],n:"A demokráciának két formája van. A közvetlen demokráciában az állampolgárok közvetlenül vesznek részt a döntéshozatalban. A képviseleti demokráciában választott képviselőkön keresztül gyakorolják a hatalmat."},
+{t:"Parlamentáris és elnöki demokrácia",i:[["Parlamentáris","A választók a képviselőket választják, a kormányzás a parlamenti többségre épül. Például az Egyesült Királyság és Magyarország."],["Elnöki","A választók a képviselők mellett az elnököt is megválasztják. Például az Egyesült Államok."]],n:"A képviseleti demokrácia két típusa a parlamentáris és az elnöki. A parlamentárisban a kormányzás a parlamenti többségre épül, ilyen az Egyesült Királyság és Magyarország. Az elnöki demokráciában a választók az elnököt is megválasztják, erre példa az Amerikai Egyesült Államok."},
+{t:"Választási rendszerek",i:[["Többségi","Egyéni jelöltek választókerületekben. Aki a legtöbb szavazatot kapja, nyer. Hátrány: a vesztesekre leadott szavazatok nem jelennek meg a képviseletben."],["Arányos","A pártok listát állítanak, és a szavazatok arányában kapnak helyet. Például az európai parlamenti választás."]],n:"Két fő választási rendszer van. A többségi rendszer a történetileg korábbi: az országot választókerületekre osztják, és az nyer, aki a legtöbb szavazatot kapja. Hátránya, hogy a vesztes jelöltekre leadott szavazatok nem jelennek meg a képviseletben. Az arányos rendszerben a pártok listát állítanak, és a szavazatok arányában szereznek helyet, erre példa az európai parlamenti választás."},
+{t:"Mik azok a pártok?",sub:"Politikai szervezetek, amelyeknek közös ideológiájuk, vagyis hasonló politikai elképzeléseik és céljaik vannak. Jelölteket állítanak a választásokon, és politikai vezető szerepre törekednek.",n:"A pártok politikai szervezetek, közös ideológiával, vagyis hasonló elképzelésekkel és célokkal. Jelölteket állítanak a választásokon, és arra törekednek, hogy politikai vezető szerephez jussanak, és befolyásolják az ország irányítását."},
+{t:"Az Alaptörvény",sub:"Magyarország alkotmánya, az ország legfontosabb jogszabálya. Az államszervezet felépítését, valamint az állampolgárok jogait és kötelességeit tartalmazza.",i:[["1949","Az első alkotmány, fiktív alkotmány: nem így működött az ország, a Rákosi-korszak diktatúrája miatt."],["1989","A rendszerváltoztatáskor jelentősen módosították."],["2011–2012","A jelenlegi Alaptörvényt 2011-ben fogadták el, 2012. január 1-jén lépett hatályba."]],n:"Az Alaptörvény Magyarország alkotmánya, az ország legfontosabb jogszabálya. Az első alkotmány 1949-ben született, ezt fiktív alkotmánynak nevezzük, mert a Rákosi-korszak diktatúrája miatt a valóságban nem demokratikusan működött az ország. 1989-ben, a rendszerváltoztatáskor jelentősen módosították. A jelenlegi Alaptörvényt 2011-ben fogadták el, és 2012. január 1-jén lépett hatályba."},
+{t:"A civil szervezetek",sub:"Nonprofit jellegűek: nyereségüket nem oszthatják fel a tagok között, hanem a céljaikra kell fordítaniuk. Angol nevük NGO, vagyis nem kormányzati szervezet. A pártok és a szakszervezetek nem tartoznak ide.",i:[["Alapítvány","Egy meghatározott cél támogatására."],["Egyesület","Helyi közösségeket vagy azonos érdeklődésűeket fog össze."],["Civil társaság","Személyek együttműködése közös célért."]],n:"A civil szervezetek önálló szerveződések, amelyek társadalmi, kulturális, gazdasági vagy közösségi célokért jönnek létre. Lehetnek alapítványok, egyesületek vagy civil társaságok. Nonprofit jellegűek, vagyis a nyereségüket nem oszthatják fel a tagok között. Angol rövidítésük az NGO. A pártok és a szakszervezetek nem tartoznak ide. Az állampolgárok az szja egy százalékát felajánlhatják egy civil szervezetnek, és további egy százalékot egy vallási közösségnek."},
+{t:"Civil szervezetek Magyarországon",i:[["Bethesda Alapítvány","Egészségügy és gyermekek segítése."],["Magyar Helsinki Bizottság","Emberi jogok védelme."],["Menedék Egyesület","Migránsok és menekültek beilleszkedése."]],sub:"Továbbá: Magyar Ökumenikus Segélyszervezet (rászorulók támogatása) és Fehérkereszt Állatvédő Liga (állatvédelem).",n:"Néhány magyarországi példa: a Bethesda Alapítvány egészségügyi és gyermekeket segítő tevékenységet végez. A Magyar Helsinki Bizottság az emberi jogokat védi. A Menedék Egyesület a migránsok és menekültek beilleszkedését segíti. A Magyar Ökumenikus Segélyszervezet a rászorulókat támogatja, a Fehérkereszt Állatvédő Liga pedig az állatok védelmével foglalkozik."},
+{t:"Összefoglalás",i:[["Emberi jogok és demokrácia","Minden embert megilletnek; a nép hatalma, a kisebbség jogaival."],["Választás és pártok","Többségi vagy arányos rendszer; a pártok a hatalomra törekednek."],["Alaptörvény és civil szféra","Az ország legfontosabb jogszabálya, valamint a közösségi célok."]],n:"Összefoglalva: az emberi jogok minden embert megilletnek. A demokrácia a nép hatalmára épül, a kisebbségek jogait is tiszteletben tartva. A választási rendszerek lehetnek többségiek vagy arányosak. Az Alaptörvény az ország legfontosabb jogszabálya, a civil szervezetek pedig fontos szerepet játszanak a közösségi célok megvalósításában. Köszönöm a figyelmet!"}
+]];
+var st=document.getElementById("stage"),S=[],sc=[],cur=-1,play=true,voice=false,tm=null,t0=0,dur=0,raf=0;
+function $(i){return document.getElementById(i)}
+function build(k){S=V[k];st.querySelectorAll(".scene").forEach(function(e){e.remove()});
+S.forEach(function(s,j){var d=document.createElement("div");d.className="scene";
+var h=s.h?'<h1 class="t">'+s.t+"</h1>":"<h2>"+s.t+"</h2>";
 var b=s.sub?'<p class="sub">'+s.sub+"</p>":"";
 var r="";if(s.i){r='<div class="row" style="margin-top:'+(s.sub?"2.4":"0")+'cqw">'+s.i.map(function(x){return'<div class="it"><b>'+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("")+"</div>"}
 d.innerHTML=h+b+r;st.appendChild(d)});
-var sc=st.querySelectorAll(".scene");
+sc=st.querySelectorAll(".scene")}
 function stopAll(){clearTimeout(tm);cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(e){}}
 function go(k){stopAll();k=Math.max(0,Math.min(S.length-1,k));cur=k;
 sc.forEach(function(e,j){e.classList.toggle("on",j==k)});
-document.getElementById("ct").textContent=(k+1)+" / "+S.length;
-document.getElementById("cap").textContent=S[k].n;
+$("ct").textContent=(k+1)+" / "+S.length;$("cap").textContent=S[k].n;
 dur=Math.max(6000,S[k].n.length*80);t0=performance.now();tick();
 if(!play)return;
 if(voice&&window.speechSynthesis){var parts=S[k].n.match(/[^.!?:]+[.!?:]?/g)||[S[k].n],v=pick();
@@ -81,21 +113,21 @@ tm=setTimeout(function(){if(play)next()},dur*3)}
 else{tm=setTimeout(next,dur)}}
 function next(){if(cur<S.length-1)go(cur+1);else{play=false;stopAll();pp()}}
 function tick(){var p=Math.min(1,(performance.now()-t0)/dur);
-document.getElementById("pg").style.width=((cur+(play?p:0))/S.length*100)+"%";
+$("pg").style.width=((cur+(play?p:0))/S.length*100)+"%";
 if(play)raf=requestAnimationFrame(tick)}
-function pp(){document.getElementById("pp").textContent=play?"⏸ Szünet":"▶ Lejátszás"}
-document.getElementById("pp").onclick=function(){if(play){play=false;stopAll()}else{play=true;go(cur>=S.length-1&&false?0:cur)}pp()};
-document.getElementById("pv").onclick=function(){go(cur-1)};
-document.getElementById("nx").onclick=function(){go(cur+1)};
-document.getElementById("vo").onclick=function(){voice=!voice;this.textContent=voice?"🔊 Hang: be":"🔇 Hang: ki";this.setAttribute("aria-pressed",voice);if(play)go(cur)};
-document.addEventListener("keydown",function(e){if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1);if(e.key==" "&&e.target.tagName!="BUTTON"){e.preventDefault();document.getElementById("pp").click()}});
-var vl=[],vs=document.getElementById("vs");
-function score(v){var n=v.name,s=0;if(/natural|neural|online/i.test(n))s+=10;if(/no[eé]mi|tamás|tamas/i.test(n))s+=5;if(/premium|enhanced/i.test(n))s+=4;if(/google/i.test(n))s+=3;if(!v.localService)s+=2;return s}
-function load(){if(!window.speechSynthesis)return;vl=speechSynthesis.getVoices().filter(function(v){return /^hu/i.test(v.lang)}).sort(function(a,b){return score(b)-score(a)});
+function pp(){$("pp").textContent=play?"⏸ Szünet":"▶ Lejátszás"}
+$("pp").onclick=function(){if(play){play=false;stopAll()}else{play=true;go(cur)}pp()};
+$("pv").onclick=function(){go(cur-1)};$("nx").onclick=function(){go(cur+1)};
+$("vo").onclick=function(){voice=!voice;this.textContent=voice?"🔊 Hang: be":"🔇 Hang: ki";this.setAttribute("aria-pressed",voice);if(play)go(cur)};
+document.addEventListener("keydown",function(e){if($("player").hidden)return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});
+document.querySelectorAll(".pick").forEach(function(b){b.onclick=function(){build(+b.dataset.v);$("menu").hidden=true;$("player").hidden=false;play=true;pp();go(0);window.scrollTo(0,0)}});
+$("bk").onclick=function(){stopAll();play=false;$("player").hidden=true;$("menu").hidden=false};
+var vl=[],vs=$("vs");
+function score(v){var n=v.name,s=0;if(/natural|neural|online/i.test(n))s+=10;if(/no[eé]mi|tam[aá]s/i.test(n))s+=5;if(/premium|enhanced/i.test(n))s+=4;if(/google/i.test(n))s+=3;if(!v.localService)s+=2;return s}
+function loadVoices(){if(!window.speechSynthesis)return;vl=speechSynthesis.getVoices().filter(function(v){return /^hu/i.test(v.lang)}).sort(function(a,b){return score(b)-score(a)});
 var old=vs.value;vs.innerHTML="";vl.forEach(function(v,i){var o=document.createElement("option");o.value=i;o.textContent=v.name+(i==0?" (ajánlott)":"");vs.appendChild(o)});
 if(!vl.length){var o=document.createElement("option");o.textContent="Nincs magyar hang";vs.appendChild(o)}else if(old)vs.value=old}
 function pick(){return vl[+vs.value||0]||null}
-load();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=load;
+loadVoices();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=loadVoices;
 vs.onchange=function(){if(voice&&play)go(cur)};
-go(0);
 </script></body></html>
