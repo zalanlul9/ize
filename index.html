@@ -41,6 +41,16 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-o
 .prog i{display:block;height:100%;width:0;background:var(--red)}
 .cnt{color:var(--mut);font-size:14px}
 .cap{margin:10px 0 0;color:var(--mut);font-size:15px;line-height:1.5;min-height:3em}
+.qpick{display:block;text-align:left;width:100%;padding:28px 24px 28px 30px;border:1px solid var(--bar);border-left:10px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.qpick b{display:block;font-size:clamp(20px,3vw,28px);line-height:1.2;margin-bottom:10px}
+.qpick span{color:var(--mut);font-size:16px;font-weight:400}
+.qpick:hover{border-color:var(--ink)}
+#quiz{max-width:760px;margin:0 auto}
+.qh{font-size:clamp(20px,3.2vw,30px);line-height:1.25;margin:18px 0;font-weight:800}
+.qa{display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px;font-weight:400;font-size:17px}
+.qa.ok{border-color:var(--grn);background:var(--grn);color:#fff}
+.qa.no{border-color:var(--red);background:var(--red);color:#fff}
+#qf{flex:1;font-weight:600}
 </style></head><body>
 <div class="wrap">
 <div class="menu" id="menu">
@@ -49,6 +59,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-o
 <div class="cards">
 <button class="pick" data-v="0"><b>Az állam, a nemzet és az állampolgári kötelezettségek</b><span>12 jelenet</span></button>
 <button class="pick" data-v="1"><b>Emberi jogok, demokrácia, választási rendszerek és civil szervezetek</b><span>13 jelenet</span></button>
+<button class="qpick" id="qs"><b>Kvíz: teszteld a tudásod</b><span>15 véletlenszerű kérdés egy nagyobb kérdésbankból, a végén százalékos eredménnyel</span></button>
 </div></div>
 <div id="player" hidden>
 <div class="ctl" style="margin:0 0 10px"><button id="bk">← Vissza a videókhoz</button></div>
@@ -61,6 +72,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-o
 </div>
 <p class="cap" id="cap"></p>
 </div></div>
+<div id="quiz" hidden><div class="ctl" style="margin:0 0 10px"><button id="qb">← Vissza a menübe</button></div><div id="qbody"></div></div>
 <script>
 var V=[
 [
@@ -130,4 +142,64 @@ if(!vl.length){var o=document.createElement("option");o.textContent="Nincs magya
 function pick(){return vl[+vs.value||0]||null}
 loadVoices();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=loadVoices;
 vs.onchange=function(){if(voice&&play)go(cur)};
+var Q=[
+['Mit jelent a népszuverenitás?','Az államhatalom forrása maga a nép','Az állam a szomszédos államokat irányítja','A hatalom a hadseregtől ered','Egy uralkodó dönt mindenről'],
+['Melyik tartozik a nemzetállam három jellemzője közé?','Egyenjogúság','Asszimiláció','Önkéntes tartalékos szolgálat','Vagyoni szolgáltatás'],
+['Mit jelent a területi integritás?','Az állam területe és határai sérthetetlenek','Az államok egymással egyenjogúak','Az állam önállóan hoz döntéseket','Az állampolgárok adót fizetnek'],
+['Mit jelent a szuverenitás?','Az állam saját maga kormányozza magát','A határok sérthetetlensége','Az államok közötti egyenlőség','Nemzetközi szervezeti tagság'],
+['Hogyan lehet állampolgárságot szerezni?','Szülői származással vagy az adott államban születéssel','Csak házasság útján','Csak katonai szolgálattal','Csak adófizetéssel'],
+['Elismeri-e Magyarország a kettős állampolgárságot?','Igen, valaki egyszerre két ország állampolgára is lehet','Nem, tilos','Csak katonáknak','Csak a határon túliaknak'],
+['Melyik a határon túli magyar népesség csökkenésének egyik oka?','Asszimiláció','Népszuverenitás','Területi integritás','Honvédelem'],
+['Mi az asszimiláció?','Egy kisebbség beolvad a többségi társadalomba','Az emberek elhagyják a szülőföldjüket','Nő az idősek aránya','Két állam szövetsége'],
+['Melyik szervezet példa arra, amellyel a nemzetállamok közösen gyakorolnak szuverenitási jogokat?','Európai Unió','Magyar Honvédség','Fehérkereszt Állatvédő Liga','Alaptörvény'],
+['Miből áll a Magyar Honvédség?','Szárazföldi erőkből és légierőből','Csak szárazföldi erőkből','Csak légierőből','Szárazföldi, légi és tengeri erőkből'],
+['Hány fő önkéntes tartalékos lehet a Honvédségben?','20 000','57 650','5 000','10 000'],
+['Mióta tagja Magyarország a NATO-nak?','1999','1989','2004','1949'],
+['Melyik NEM különleges jogrendi helyzet?','Rendkívüli ülésszak','Hadiállapot','Szükségállapot','Veszélyhelyzet'],
+['Hadiállapotban kikre vonatkozhat a hadkötelezettség?','A 18 és 50 év közötti férfiakra','A 18 és 65 év közötti nőkre','Mindenkire 16 évtől','A 40 és 65 év közötti férfiakra'],
+['Kikre vonatkozhat a honvédelmi munkakötelezettség?','A 18 és 65 év közötti férfiakra és nőkre','Csak a 18 és 50 év közötti férfiakra','Csak a nőkre','Mindenkire 16 éves kor felett'],
+['Meddig terjedhet a polgári védelmi kötelezettség?','18 évtől a nyugdíjkorhatárig','14 évtől 50 évig','21 évtől élethosszig','18 évtől 30 évig'],
+['Mit jelent a vagyoni szolgáltatási kötelezettség?','Vagyontárgyat kell rendelkezésre bocsátani','Pénzbírságot kell fizetni','Katonai szolgálatot kell teljesíteni','Csak adót kell fizetni'],
+['Melyik a vagyoni szolgáltatási kötelezettség példája?','Katonák elszállásolása','Adóbevallás','Gyermek iskoláztatása','Szavazás'],
+['Mi az emberi jogok egyik jellemzője?','Elidegeníthetetlenek','Csak állampolgárokat illetik meg','Csak felnőtteket illetik meg','Az állam bármikor elveheti őket'],
+['Melyik évben fogadta el az ENSZ az Emberi Jogok Egyetemes Nyilatkozatát?','1948','1776','1789','1949'],
+['Melyik dokumentum született a francia forradalom idején?','Az emberi és polgári jogok nyilatkozata','A Függetlenségi Nyilatkozat','Az Alaptörvény','Az Emberi Jogok Egyetemes Nyilatkozata'],
+['Melyik évben adták ki a Függetlenségi Nyilatkozatot?','1776','1789','1948','1848'],
+['Melyik tartozik a polgári és politikai jogok közé?','Az élethez való jog','A kulturális életben való részvétel','A békéhez való jog','A nemzeti önrendelkezés'],
+['Melyik jog érvényesüléséhez kell az államok együttműködése?','Békéhez való jog','Tulajdonhoz való jog','Törvény előtti egyenlőség','Szabadsághoz való jog'],
+['Mit jelent a nemzeti önrendelkezés?','Egy nép maga dönthet politikai berendezkedéséről és jövőjéről','Az állam önálló hadsereget tart fenn','Az emberek szabadon költözhetnek','Az államok egyenjogúak'],
+['Mi jellemzi a demokráciát?','A hatalom a néptől ered, a döntések alapja a többség akarata','A hatalom egy személyé','Csak a kisebbség dönt','A hadsereg vezeti az országot'],
+['Mit kell a többség akarata mellett még tiszteletben tartani?','A kisebbség jogait','A pártok vagyonát','Csak az elnök akaratát','A hadsereg döntéseit'],
+['Mi a közvetlen demokrácia?','Az állampolgárok közvetlenül részt vesznek a döntéshozatalban','Választott képviselők döntenek helyettük','Az elnök dönt egyedül','A pártok kinevezik a vezetőket'],
+['Melyik országban működik elnöki demokrácia?','Amerikai Egyesült Államok','Egyesült Királyság','Magyarország','Egyik sem'],
+['Melyik a történetileg korábbi választási rendszer?','A többségi','Az arányos','A közvetlen','Az elnöki'],
+['Mi a többségi választási rendszer hátránya?','A vesztes jelöltekre leadott szavazatok nem eredményeznek képviselői helyet','A pártok nem indulhatnak','Nincsenek választókerületek','Csak listákra lehet szavazni'],
+['Hogyan szereznek helyet a pártok az arányos rendszerben?','A leadott szavazatok arányában','A legtöbb szavazatot kapó párt viszi az összes helyet','Kinevezéssel','Sorsolással'],
+['Melyik választás példa az arányos rendszerre?','Az európai parlamenti választás','Az 1949-es alkotmány elfogadása','Hadiállapot kihirdetése','A Greenpeace tagfelvétele'],
+['Mik azok a pártok?','Közös ideológiájú politikai szervezetek','Nonprofit alapítványok','Szakmai érdekképviseletek','Állami hivatalok'],
+['Mikor született Magyarország első alkotmánya?','1949','1989','2011','1776'],
+['Mikor lépett hatályba a jelenlegi Alaptörvény?','2012. január 1.','2011. január 1.','1989. október 23.','1949. augusztus 20.'],
+['Miért nevezik fiktív alkotmánynak az 1949-es alkotmányt?','Demokratikus berendezkedést írt le, de az ország nem így működött','Nem volt írott dokumentum','Csak egy évig volt érvényben','Külföldön írták'],
+['Mit jelent az NGO rövidítés?','Nem kormányzati szervezet','Nemzeti Gazdasági Osztály','Nonprofit Garanciális Alap','Nemzetközi Gazdasági Orgánum'],
+['Mit jelent, hogy egy civil szervezet nonprofit?','A nyereségét nem oszthatja fel a tagok között','Nem lehet bevétele','Nem kaphat támogatást','Csak állami pénzből működhet'],
+['Az szja hány százalékát ajánlhatják fel az állampolgárok civil szervezetnek?','1%','5%','10%','0,5%'],
+['Melyik civil szervezet foglalkozik az emberi jogok védelmével?','Magyar Helsinki Bizottság','Bethesda Alapítvány','Menedék Egyesület','Fehérkereszt Állatvédő Liga'],
+['Melyik civil szervezet globális?','Greenpeace','Magyar Autóklub','Menedék Egyesület','Fehérkereszt Állatvédő Liga'],
+['Beletartoznak-e a pártok és a szakszervezetek a tananyagban tárgyalt civil szervezetek közé?','Nem','Igen, mindkettő','Csak a pártok','Csak a szakszervezetek']
+];
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var qs=[],qi=0,sco=0;
+function qStart(){qs=sh(Q.slice()).slice(0,15);qi=0;sco=0;qShow()}
+function qShow(){var b=$('qbody');
+if(qi>=qs.length){var p=Math.round(sco/qs.length*100),m=p>=90?'Kiváló!':p>=70?'Jó eredmény.':p>=50?'Megy ez, de érdemes még átnézni az anyagot.':'Érdemes még átnézni a videókat, aztán próbáld újra.';
+b.innerHTML='<h2 class="qh">Eredményed: '+p+'%</h2><p class="sub" style="font-size:18px;margin-bottom:18px">'+sco+' / '+qs.length+' helyes válasz. '+m+'</p><button id="qr">Új kvíz új, véletlen kérdésekkel</button>';$('qr').onclick=qStart;return}
+var q=qs[qi],o=sh(q.slice(1).map(function(t,i){return{t:t,c:i==0}})),done=false,bts=[];
+b.innerHTML='<div class="cnt">'+(qi+1)+' / '+qs.length+'</div><div class="prog"><i style="width:'+(qi/qs.length*100)+'%"></i></div><h2 class="qh">'+q[0]+'</h2><div id="qo"></div><div class="ctl"><span id="qf"></span><button id="qn" hidden>'+(qi==qs.length-1?'Eredmény':'Következő')+'</button></div>';
+o.forEach(function(x){var bt=document.createElement('button');bt.className='qa';bt.textContent=x.t;bts.push([bt,x]);
+bt.onclick=function(){if(done)return;done=true;if(x.c){sco++;$('qf').textContent='Helyes!'}else{$('qf').textContent='Nem talált.';bt.classList.add('no')}
+bts.forEach(function(y){y[0].disabled=true;if(y[1].c)y[0].classList.add('ok')});$('qn').hidden=false;$('qn').focus()};
+$('qo').appendChild(bt)});
+$('qn').onclick=function(){qi++;qShow()}}
+$('qs').onclick=function(){$('menu').hidden=true;$('quiz').hidden=false;qStart();window.scrollTo(0,0)};
+$('qb').onclick=function(){$('quiz').hidden=true;$('menu').hidden=false};
 </script></body></html>
