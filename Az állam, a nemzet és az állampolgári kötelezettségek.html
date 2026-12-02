@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Az állam, a nemzet és az állampolgári kötelezettségek</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8edf0;--ink:#14232b;--mut:#4d5f69;--red:#b3312d;--grn:#2f6b4f;--card:#fff;--bar:#cdd6db;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a20;--ink:#eef2f4;--mut:#a3b3bb;--red:#e0645f;--grn:#5fb38a;--card:#1a2a32;--bar:#2c3f49}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:12px}
+.stage{position:relative;aspect-ratio:16/9;width:100%;background:var(--card);border-radius:10px;overflow:hidden;container-type:inline-size;box-shadow:0 0 0 1px var(--bar)}
+.flag{position:absolute;left:0;top:0;bottom:0;width:1.6cqw;background:linear-gradient(var(--red) 0 33.3%,var(--card) 33.3% 66.6%,var(--grn) 66.6%)}
+.scene{position:absolute;inset:0;padding:5cqw 6cqw 5cqw 7cqw;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s}
+.scene.on{opacity:1;pointer-events:auto}
+h1{font-size:5.4cqw;line-height:1.05;margin:0 0 2cqw;font-weight:800;letter-spacing:-.02em}
+h2{font-size:4cqw;line-height:1.1;margin:0 0 2.6cqw;font-weight:800;letter-spacing:-.01em}
+.sub{font-size:2.2cqw;color:var(--mut);margin:0;max-width:60cqw;line-height:1.4}
+.row{display:flex;gap:2cqw}
+.it{flex:1;border-left:.35cqw solid var(--red);padding:.4cqw 0 .4cqw 1.6cqw}
+.it:nth-child(2){border-color:var(--grn)}.it:nth-child(3){border-color:var(--ink)}
+.it b{display:block;font-size:2.5cqw;margin-bottom:.6cqw}
+.it span{font-size:1.9cqw;color:var(--mut);line-height:1.35}
+.big{font-size:9cqw;font-weight:800;line-height:1;letter-spacing:-.03em}
+.big small{font-size:2cqw;font-weight:600;color:var(--mut);display:block;letter-spacing:0;margin-top:.8cqw}
+.on .it,.on .big{animation:in .6s both}.on .it:nth-child(2){animation-delay:.25s}.on .it:nth-child(3){animation-delay:.5s}
+@keyframes in{from{opacity:0;transform:translateY(1.2cqw)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.on .it,.on .big{animation:none}.scene{transition:none}}
+.ctl{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;border:1px solid var(--bar);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}
+select{font:inherit;border:1px solid var(--bar);background:var(--card);color:var(--ink);padding:8px;border-radius:6px;max-width:230px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.prog{flex:1;min-width:140px;height:6px;background:var(--bar);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--red)}
+.cnt{color:var(--mut);font-size:14px}
+.cap{margin:10px 0 0;color:var(--mut);font-size:15px;line-height:1.5;min-height:3em}
+</style></head><body>
+<div class="wrap">
+<div class="stage" id="stage"><div class="flag"></div></div>
+<div class="ctl">
+<button id="pp" aria-label="Lejátszás vagy szünet">⏸ Szünet</button>
+<button id="pv" aria-label="Előző">◀</button><button id="nx" aria-label="Következő">▶</button>
+<button id="vo" aria-pressed="false">🔇 Hang: ki</button><select id="vs" aria-label="Hang kiválasztása"></select>
+<div class="prog"><i id="pg"></i></div><span class="cnt" id="ct"></span>
+</div>
+<p class="cap" id="cap"></p>
+</div>
+<script>
+var S=[
+{t:"Az állam, a nemzet és az állampolgári kötelezettségek",h:"1",sub:"Rövid magyarázó videó a tananyag alapján",n:"Üdvözöllek! Ebben a videóban az államról, a nemzetről és az állampolgári kötelezettségekről lesz szó."},
+{t:"Az állam fogalma",sub:"Az állam egy adott terület lakossága feletti politikai hatalom. Az államhatalom a polgároktól ered: ez a népszuverenitás.",n:"Az állam egy adott terület lakossága feletti politikai hatalmat jelenti. Az államhatalom a polgároktól ered, ezt nevezzük népszuverenitásnak. A hatalom forrása tehát maga a nép."},
+{t:"A nemzetállam három jellemzője",i:[["Szuverenitás","Az állam önállóan kormányozza magát és önálló döntéseket hoz."],["Területi integritás","Az állam területe és határai sérthetetlenek."],["Egyenjogúság","Az államok egymással egyenjogúak, egyik sem áll a másik felett."]],n:"A nemzetállamnak három fontos jellemzője van. Az első a szuverenitás: az állam maga kormányozza magát. A második a területi integritás, vagyis a határok sérthetetlenek. A harmadik az egyenjogúság: egyik állam sem áll a másik felett."},
+{t:"Az állampolgárság",i:[["Jogi kapcsolat","Az állam és az egyén között."],["Megszerzés","Szülői származással vagy az adott államban születéssel."],["Kettős állampolgárság","Magyarország elismeri; jogokkal és kötelességekkel jár."]],n:"Az állampolgárság az állam és az egyén közötti jogi kapcsolat. Megszerezhető szülői származással, vagy ha valaki az adott államban születik. Magyarország elismeri a kettős állampolgárságot. Az állampolgárság nemcsak jogokat, hanem kötelességeket is jelent."},
+{t:"A határon túli magyarok",sub:"A határon túli magyarok is a magyar nemzet részei.",i:[["Kivándorlás","Az emberek elhagyják a szülőföldjüket."],["Asszimiláció","A kisebbség beolvad a többségi társadalomba."],["Öregedő társadalom","Nő az idősek, csökken a fiatalok aránya."]],n:"A határon túli magyarok is a magyar nemzet részei. Számuk csökkenésének három fő oka a kivándorlás, az asszimiláció és az öregedő társadalom."},
+{t:"Nemzetközi integráció",sub:"A globalizáció miatt az államok egyre szorosabban együttműködnek. A nemzetállamok szuverenitási jogaik egy részét közösen gyakorolják nemzetközi szervezetekkel, például az Európai Unióval.",n:"A globalizáció következtében az államok egyre szorosabban együttműködnek. A nemzetállamok bizonyos szuverenitási jogaikat nemzetközi szervezetekkel közösen gyakorolják, vagy átruházzák rájuk. Ilyen szervezet például az Európai Unió."},
+{t:"A Magyar Honvédség",i:[["57 650 fő","A létszám felső határa a tananyag szerint."],["20 000 fő","Ebből önkéntes tartalékos."],["NATO, 1999 óta","Békefenntartás: Afganisztán, Koszovó, Bosznia."]],n:"Magyarország fegyveres ereje a Magyar Honvédség, szárazföldi erőkből és légierőből áll. Legfeljebb 57 650 fős lehet, ebből 20 000 önkéntes tartalékos. Magyarország 1999 óta a NATO tagja, katonái békefenntartó missziókban is részt vesznek."},
+{t:"Különleges jogrend",sub:"Külső veszély például egy másik állam támadása, belső veszély a súlyos válság. Szabályait az Alaptörvény határozza meg.",i:[["Hadiállapot",""],["Szükségállapot",""],["Veszélyhelyzet",""]],n:"Egy országot külső és belső veszélyek is fenyegethetnek. Ilyenkor különleges jogrendet lehet bevezetni: hadiállapotot, szükségállapotot vagy veszélyhelyzetet. A szabályokat az Alaptörvény határozza meg."},
+{t:"Állampolgári kötelességek",i:[["Törvénytisztelet","A törvények betartása."],["Adófizetés","Közteherviselés."],["Honvédelem","Állampolgári kötelesség. A szülők feladata a gyermekek iskoláztatása is."]],n:"Az állampolgároknak számos kötelességük van: a törvények betartása, az adófizetés és a honvédelem. A szülők kötelessége a gyermekek iskoláztatása is."},
+{t:"Személyes honvédelmi kötelezettségek",i:[["Hadkötelezettség","Hadiállapotban a 18 és 50 év közötti férfiakra."],["Honvédelmi munkakötelezettség","Hadiállapotban a 18 és 65 év közötti férfiakra és nőkre."],["Polgári védelmi kötelezettség","18 évtől a nyugdíjkorhatárig, például árvíznél."]],n:"A személyes honvédelmi kötelezettségnek három formája van. A hadkötelezettség hadiállapotban a tizennyolc és ötven év közötti férfiakra vonatkozhat. A honvédelmi munkakötelezettség a tizennyolc és hatvanöt év közötti férfiakat és nőket is érintheti. A polgári védelmi kötelezettség tizennyolc évtől a nyugdíjkorhatárig terjedhet, például árvízvédelemben."},
+{t:"Vagyoni szolgáltatási kötelezettség",sub:"Rendkívüli helyzetben az állampolgároknak vagyontárgyukat rendelkezésre kell bocsátaniuk: katonák elszállásolása, fuvarozás és szállítás, technikai eszközök és ingóságok használatba vétele.",n:"A vagyoni szolgáltatási kötelezettség azt jelenti, hogy bizonyos helyzetekben az állampolgároknak vagyontárgyukat rendelkezésre kell bocsátaniuk. Ilyen a katonák elszállásolása, a fuvarozás és szállítás biztosítása, vagy technikai eszközök használatba vétele."},
+{t:"Összefoglalás",i:[["A hatalom a néptől ered","Szuverenitás, területi integritás, egyenjogúság."],["Jogok és kötelességek","Törvénytisztelet, adófizetés, honvédelem."],["Különleges helyzetben","Személyes és vagyoni honvédelmi kötelezettségek."]],n:"Összefoglalva: az állam hatalma a néptől ered, a nemzetállam jellemzői a szuverenitás, a területi integritás és az egyenjogúság. Az állampolgárság jogokkal és kötelességekkel jár. Különleges helyzetekben személyes és vagyoni honvédelmi kötelezettségek is érvénybe léphetnek. Köszönöm a figyelmet!"}
+];
+var st=document.getElementById("stage"),cur=-1,play=true,voice=false,tm=null,t0=0,dur=0,raf=0;
+S.forEach(function(s,k){var d=document.createElement("div");d.className="scene";
+var h=(k==0?"<h1>":"<h2>")+s.t+(k==0?"</h1>":"</h2>");
+var b=s.sub?'<p class="sub">'+s.sub+"</p>":"";
+var r="";if(s.i){r='<div class="row" style="margin-top:'+(s.sub?"2.4":"0")+'cqw">'+s.i.map(function(x){return'<div class="it"><b>'+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("")+"</div>"}
+d.innerHTML=h+b+r;st.appendChild(d)});
+var sc=st.querySelectorAll(".scene");
+function stopAll(){clearTimeout(tm);cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(e){}}
+function go(k){stopAll();k=Math.max(0,Math.min(S.length-1,k));cur=k;
+sc.forEach(function(e,j){e.classList.toggle("on",j==k)});
+document.getElementById("ct").textContent=(k+1)+" / "+S.length;
+document.getElementById("cap").textContent=S[k].n;
+dur=Math.max(6000,S[k].n.length*80);t0=performance.now();tick();
+if(!play)return;
+if(voice&&window.speechSynthesis){var parts=S[k].n.match(/[^.!?:]+[.!?:]?/g)||[S[k].n],v=pick();
+parts.forEach(function(p,j){var u=new SpeechSynthesisUtterance(p.trim());u.lang="hu-HU";if(v)u.voice=v;u.rate=.94;u.pitch=1;
+if(j==parts.length-1){u.onend=function(){if(play&&voice)next()}}u.onerror=function(){};speechSynthesis.speak(u)});
+tm=setTimeout(function(){if(play)next()},dur*3)}
+else{tm=setTimeout(next,dur)}}
+function next(){if(cur<S.length-1)go(cur+1);else{play=false;stopAll();pp()}}
+function tick(){var p=Math.min(1,(performance.now()-t0)/dur);
+document.getElementById("pg").style.width=((cur+(play?p:0))/S.length*100)+"%";
+if(play)raf=requestAnimationFrame(tick)}
+function pp(){document.getElementById("pp").textContent=play?"⏸ Szünet":"▶ Lejátszás"}
+document.getElementById("pp").onclick=function(){if(play){play=false;stopAll()}else{play=true;go(cur>=S.length-1&&false?0:cur)}pp()};
+document.getElementById("pv").onclick=function(){go(cur-1)};
+document.getElementById("nx").onclick=function(){go(cur+1)};
+document.getElementById("vo").onclick=function(){voice=!voice;this.textContent=voice?"🔊 Hang: be":"🔇 Hang: ki";this.setAttribute("aria-pressed",voice);if(play)go(cur)};
+document.addEventListener("keydown",function(e){if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1);if(e.key==" "&&e.target.tagName!="BUTTON"){e.preventDefault();document.getElementById("pp").click()}});
+var vl=[],vs=document.getElementById("vs");
+function score(v){var n=v.name,s=0;if(/natural|neural|online/i.test(n))s+=10;if(/no[eé]mi|tamás|tamas/i.test(n))s+=5;if(/premium|enhanced/i.test(n))s+=4;if(/google/i.test(n))s+=3;if(!v.localService)s+=2;return s}
+function load(){if(!window.speechSynthesis)return;vl=speechSynthesis.getVoices().filter(function(v){return /^hu/i.test(v.lang)}).sort(function(a,b){return score(b)-score(a)});
+var old=vs.value;vs.innerHTML="";vl.forEach(function(v,i){var o=document.createElement("option");o.value=i;o.textContent=v.name+(i==0?" (ajánlott)":"");vs.appendChild(o)});
+if(!vl.length){var o=document.createElement("option");o.textContent="Nincs magyar hang";vs.appendChild(o)}else if(old)vs.value=old}
+function pick(){return vl[+vs.value||0]||null}
+load();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=load;
+vs.onchange=function(){if(voice&&play)go(cur)};
+go(0);
+</script></body></html>
